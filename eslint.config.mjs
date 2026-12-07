@@ -12,5 +12,5 @@ export default defineConfig([
       "react-hooks/preserve-manual-memoization": "warn",
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "realtime/**"]),
 ]);

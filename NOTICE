@@ -15,6 +15,10 @@ Third-party assets kept from the original:
   public/assets/404/README.md.
 
 Added in this repository:
+- The realtime server in realtime/ (presence, chat, keyboard counts and the
+  Zombie Survival game server), written from scratch to fit the original
+  frontend's protocol. Naresh's own server is not part of the original
+  repository. It is covered by the MIT licence in LICENSE.
 - Keycap and stack logos from Simple Icons (https://simpleicons.org), CC0.
   Each logo is a trademark of its owner.
 

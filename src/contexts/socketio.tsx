@@ -205,13 +205,24 @@ const SocketContextProvider = ({ children }: { children: ReactNode }) => {
   // SETUP SOCKET.IO
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_WS_URL) return;
+    // Country for the flag beside the visitor's name; null if unknown.
+    const country = fetch("/api/geo", { signal: AbortSignal.timeout(3000) })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { country?: unknown } | null) => (typeof data?.country === "string" ? data.country : null))
+      .catch(() => null);
     const newSocket = io(process.env.NEXT_PUBLIC_WS_URL!, {
       // Prefer WebSocket; fall back to polling if the network blocks it.
       transports: ["websocket", "polling"],
       tryAllTransports: true,
-      auth: {
-        sessionId: localStorage.getItem(SESSION_ID_KEY),
-        deviceType: getDeviceType(navigator.userAgent, navigator.maxTouchPoints),
+      // Built on every (re)connect, so it always carries the latest session id.
+      auth: (cb) => {
+        void country.then((code) =>
+          cb({
+            sessionId: localStorage.getItem(SESSION_ID_KEY),
+            deviceType: getDeviceType(navigator.userAgent, navigator.maxTouchPoints),
+            country: code,
+          })
+        );
       },
       reconnection: true,
       reconnectionAttempts: Infinity,
@@ -273,8 +284,7 @@ const SocketContextProvider = ({ children }: { children: ReactNode }) => {
       }
     });
     newSocket.on("session", ({ sessionId }) => {
-      localStorage.setItem(SESSION_ID_KEY, (sessionId));
-      newSocket.auth = { ...newSocket.auth, sessionId };
+      localStorage.setItem(SESSION_ID_KEY, sessionId);
     });
 
     newSocket.on("msg-receive", (msgs) => {

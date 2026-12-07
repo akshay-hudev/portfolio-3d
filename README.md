@@ -16,7 +16,8 @@ The footer of every page and the site menu both credit him and link to his repos
 - The keyboard has 24 keys for Akshay's own stack. The keycap logos come from [Simple Icons](https://simpleicons.org) (CC0).
 - The blog was removed, because there are no posts yet.
 - The contact form works without a paid service. If `RESEND_API_KEY` is not set, it opens the visitor's email app with the message filled in.
-- Live cursors, chat and the multiplayer game need Naresh's private realtime server. They stay off because `NEXT_PUBLIC_WS_URL` is not set.
+- Live cursors, chat, shared keyboard wear and the multiplayer Zombie Survival game run on a new realtime server in [`realtime/`](realtime/), written for this repository because Naresh's server isn't open source. It runs on Render's free tier with a free Neon Postgres database. Set `NEXT_PUBLIC_WS_URL` to its URL to turn these features on; without it they stay off.
+- `/api/geo` passes the visitor's country (from Vercel's edge) to the realtime server for the flag beside their name.
 
 ## Running it
 
@@ -30,7 +31,7 @@ corepack pnpm lint
 corepack pnpm build
 ```
 
-No environment variables are needed. See `.env.example` for the optional ones.
+No environment variables are needed. See `.env.example` for the optional ones, and [realtime/README.md](realtime/README.md) to run the realtime server.
 
 ## Editing content
 

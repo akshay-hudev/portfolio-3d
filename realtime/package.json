@@ -1,0 +1,28 @@
+{
+  "name": "portfolio-realtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Realtime server for the 3D portfolio: presence, live cursors, chat, reactions, keyboard counts and the Zombie Survival game.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.3",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.5",
+    "socket.io-client": "^4.8.1",
+    "typescript": "^5.9.2"
+  }
+}
