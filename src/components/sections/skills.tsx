@@ -4,7 +4,7 @@ import { useEffect, type CSSProperties } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
-import { SKILLS } from "@/data/constants";
+import { MORE_SKILLS, SKILLS } from "@/data/constants";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 import { cn } from "@/lib/utils";
 import { useSceneStatus } from "@/lib/scene-health";
@@ -35,6 +35,7 @@ const SkillsSection = () => {
         id="skills"
         title="Tech Stack"
         desc={showGrid ? "Tools I build with" : "(hint: press a key)"}
+        note={`Also: ${MORE_SKILLS.join(" · ")}`}
         className={showGrid ? "static mb-14" : undefined}
       />
       <ul className={showGrid ? "mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5" : "sr-only"}>

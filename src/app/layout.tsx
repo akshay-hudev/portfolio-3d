@@ -59,14 +59,14 @@ export const metadata: Metadata = {
   },
 };
 
-// sameAs = profiles linked in hero/footer
+// sameAs = profiles linked in hero/footer, and my other portfolio
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: config.author,
   url: config.site,
   description: config.tagline,
-  sameAs: [config.social.github, config.social.linkedin],
+  sameAs: [config.social.github, config.social.linkedin, config.otherSite.url],
 };
 
 export default function RootLayout({
