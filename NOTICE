@@ -1,0 +1,22 @@
+This repository is based on 3d-portfolio by Naresh Khatri
+https://github.com/Naresh-Khatri/3d-portfolio (live at https://nareshkhatri.dev)
+used under the MIT licence. His copyright notice is kept in LICENSE, and his
+commit history is kept in this repository.
+
+What comes from the original: the design, the 3D keyboard scene, animations,
+navigation menu, preloader, easter eggs, the 404 page and nearly all of the
+code. The menu and the footer of every page credit him.
+
+Third-party assets kept from the original:
+- Game models and sounds by Kenney (www.kenney.nl), CC0. See the License.txt
+  files under public/assets/game/.
+- Archivo Black under the SIL Open Font License (public/fonts/).
+- 404-page reaction GIFs from GIPHY; sources are listed in
+  public/assets/404/README.md.
+
+Added in this repository:
+- Keycap and stack logos from Simple Icons (https://simpleicons.org), CC0.
+  Each logo is a trademark of its owner.
+
+H M Akshay's content (name, résumé, project write-ups, screenshots and the
+HM icon) is not covered by the MIT licence. All rights reserved.

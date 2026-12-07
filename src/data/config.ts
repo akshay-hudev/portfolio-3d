@@ -1,50 +1,53 @@
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "H M Akshay | Software Engineer",
   description: {
-    long: "Naresh Khatri, a full stack web developer. Projects include StoreKit, unottr, Coding Ducks, Gumbalup, PeakPosts and Kanbi.",
+    long: "H M Akshay, a software engineer in Bengaluru building backend services and full-stack products. Projects include PulseGrid, FraudGuard, CareerFlow and BlockSeat.",
     short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+      "Portfolio of H M Akshay, a backend and full-stack software engineer building services that stay correct under retries, failures and load.",
   },
   keywords: [
-    "Naresh",
+    "H M Akshay",
+    "Akshay",
     "portfolio",
+    "software engineer",
+    "backend engineer",
     "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "StoreKit",
-    "unottr",
-    "Coding Ducks",
-    "Gumbalup",
-    "PeakPosts",
-    "Kanbi",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Framer Motion",
+    "Bengaluru",
+    "PulseGrid",
+    "FraudGuard",
+    "CareerFlow",
+    "BlockSeat",
+    "TypeScript",
+    "Python",
+    "Node.js",
+    "FastAPI",
+    "PostgreSQL",
+    "Redis",
   ],
-  author: "Naresh Khatri",
+  author: "H M Akshay",
   // hero line; reused as Person.description + llms.txt summary
-  tagline: "A Full Stack Web Developer",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
+  tagline: "Software engineer, backend & full-stack",
+  email: "hudev.akshay@gmail.com",
+  site: "https://akshay-portfolio-3d.vercel.app",
+  resume: "/H_M_Akshay_Resume.pdf",
 
-  // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
+  // GitHub stars button in the header; leave a field empty to hide it
+  githubUsername: "",
+  githubRepo: "",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
-  portfoliosHere: "https://portfolios.here/naresh-khatri",
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    linkedin: "https://www.linkedin.com/in/akshay-hudev/",
+    github: "https://github.com/akshay-hudev",
+  },
+
+  // The template this site is built on. Kept visible in the footer and menu.
+  credit: {
+    author: "Naresh Khatri",
+    repo: "https://github.com/Naresh-Khatri/3d-portfolio",
+    site: "https://nareshkhatri.dev",
   },
 };
 export { config };

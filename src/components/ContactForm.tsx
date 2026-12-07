@@ -9,6 +9,7 @@ import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
+import { config } from "@/data/config";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -50,6 +51,20 @@ const ContactForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, message }),
       });
+      if (res.status === 503) {
+        // No email service configured: hand the message to the visitor's mail app.
+        const subject = `Portfolio contact from ${fullName}`;
+        const body = `${message}\n\n${fullName} <${email}>`;
+        window.location.href = `mailto:${config.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        toast({
+          title: "Opening your email app",
+          description: `If nothing opens, write to ${config.email}.`,
+          variant: "default",
+          className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
+        });
+        setLoading(false);
+        return;
+      }
       if (!res.ok) {
         const data = await res.json();
         throw new Error(data.error || `Request failed (${res.status})`);
@@ -109,7 +124,7 @@ const ContactForm = () => {
       <div className="grid w-full gap-1.5 mb-4">
         <Label htmlFor="content">Your Message</Label>
         <Textarea
-          placeholder="Tell me about about your project,"
+          placeholder="Tell me about the role or project"
           id="content"
           value={message}
           onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}

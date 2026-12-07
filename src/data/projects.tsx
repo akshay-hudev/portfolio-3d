@@ -1,16 +1,13 @@
-import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
-import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
 const BASE_PATH = "/assets/projects-screenshots";
 
 // Renders a brand SVG from /public as a monochrome glyph that inherits the
-// surrounding text color (the skill dock styles every icon via currentColor),
-// so full-color marks like Mistral flatten to match the rest of the set.
+// surrounding text color (the skill dock styles every icon via currentColor).
 const MaskIcon = ({ src, title }: { src: string; title?: string }) => (
   <span
     role="img"
@@ -42,7 +39,7 @@ const ProjectsLinks = ({ live, repo }: { live?: string; repo?: string }) => {
           href={live}
         >
           <Button variant={"default"} size={"sm"}>
-            Visit Website
+            Live demo
             <ArrowUpRight className="ml-3 w-5 h-5" />
           </Button>
         </Link>
@@ -70,7 +67,7 @@ export type Skill = {
   fg: string;
   icon: ReactNode;
 };
-// Brand chips sourced from thesvg CLI mono SVGs in /public/assets/logos,
+// Brand chips: Simple Icons mono SVGs (CC0) in /public/assets/logos,
 // rendered via MaskIcon so each one inherits the dock's currentColor.
 const brand = (title: string, file: string): Skill => ({
   title,
@@ -78,116 +75,44 @@ const brand = (title: string, file: string): Skill => ({
   fg: "white",
   icon: <MaskIcon src={`/assets/logos/${file}`} title={title} />,
 });
+// Tools with no brand mark get a short text mark.
+const textMark = (title: string, mark: string): Skill => ({
+  title,
+  bg: "black",
+  fg: "white",
+  icon: <span className="text-xs font-bold">{mark}</span>,
+});
 const PROJECT_SKILLS = {
-  next: brand("Next.js", "nextdotjs-mono.svg"),
-  chakra: brand("Chakra UI", "chakra-ui-mono.svg"),
-  node: brand("Node.js", "nodedotjs-mono.svg"),
-  python: brand("Python", "python-mono.svg"),
-  prisma: brand("Prisma", "prisma-mono.svg"),
-  postgres: brand("PostgreSQL", "postgresql-mono.svg"),
-  mongo: brand("MongoDB", "mongodb-mono.svg"),
-  express: brand("Express", "express-mono.svg"),
-  reactQuery: brand("React Query", "react-query-mono.svg"),
-  shadcn: brand("shadcn/ui", "shadcn-ui-mono.svg"),
-  // Not in the thesvg registry — keep the existing custom logo.
-  aceternity: {
-    title: "Aceternity",
-    bg: "black",
-    fg: "white",
-    icon: <AceTernityLogo />,
-  },
-  tailwind: brand("Tailwind", "tailwind-css-mono.svg"),
-  docker: brand("Docker", "docker-mono.svg"),
-  // Not in the thesvg registry — keep the text mark.
-  yjs: {
-    title: "Y.js",
-    bg: "black",
-    fg: "white",
-    icon: (
-      <span>
-        <strong>Y</strong>js
-      </span>
-    ),
-  },
-  firebase: brand("Firebase", "firebase-mono.svg"),
-  sockerio: brand("Socket.io", "socketdotio-mono.svg"),
-  js: brand("JavaScript", "javascript-mono.svg"),
   ts: brand("TypeScript", "typescript-mono.svg"),
-  vue: brand("Vue.js", "vuedotjs-mono.svg"),
-  react: brand("React.js", "react-mono.svg"),
-  sanity: brand("Sanity", "sanity-mono.svg"),
-  gsap: brand("GSAP", "gsap-mono.svg"),
-  motion: brand("Motion", "motion.svg"),
-  supabase: brand("Supabase", "supabase-mono.svg"),
-  trpc: brand("tRPC", "trpc-mono.svg"),
-  drizzle: brand("Drizzle ORM", "drizzle-mono.svg"),
-  hono: brand("Hono", "hono-mono.svg"),
-  redis: brand("Redis / BullMQ", "redis-mono.svg"),
-  cloudflare: brand("Cloudflare", "cloudflare-mono.svg"),
-  // React Native reuses the React mark.
-  reactNative: brand("React Native", "react-mono.svg"),
-  betterAuth: brand("Better Auth", "better-auth-mono.svg"),
-  // Not in the thesvg registry — keep the text marks.
-  zustand: {
-    title: "Zustand",
-    bg: "black",
-    fg: "white",
-    icon: <span className="text-xs font-bold">Zu</span>,
-  },
-  partykit: {
-    title: "PartyKit",
-    bg: "black",
-    fg: "white",
-    icon: <span className="text-base">🎈</span>,
-  },
-  hocuspocus: {
-    title: "Hocuspocus",
-    bg: "black",
-    fg: "white",
-    icon: <span className="text-xs font-bold">Hp</span>,
-  },
-  // React Flow ships under the xyflow brand.
-  reactFlow: brand("React Flow", "xyflow-mono.svg"),
-  codemirror: brand("CodeMirror", "codemirror-mono.svg"),
-  // "Satori / sharp" — uses the sharp mark.
-  satori: brand("Satori / sharp", "sharp-mono.svg"),
-  turborepo: brand("Turborepo", "turborepo-mono.svg"),
-  // Vercel AI SDK uses the Vercel mark.
-  aiSDK: brand("Vercel AI SDK", "vercel-mono.svg"),
-  anthropic: brand("Anthropic Claude", "anthropic-mono.svg"),
-  mistral: brand("Mistral AI", "mistral-ai-mono.svg"),
-  electron: brand("Electron", "electron-mono.svg"),
-  vite: brand("Vite", "vite-mono.svg"),
-  astro: brand("Astro", "astro-mono.svg"),
-  sqlite: brand("SQLite", "sqlite-mono.svg"),
-  ffmpeg: brand("FFmpeg", "ffmpeg-mono.svg"),
-  ollama: brand("Ollama", "ollama-mono.svg"),
-  // Not in the thesvg registry — keep the text mark.
-  nextIntl: {
-    title: "next-intl",
-    bg: "black",
-    fg: "white",
-    icon: <span className="text-xs font-bold">i18n</span>,
-  },
-  // Not in the thesvg registry — keep the text marks.
-  expo: {
-    title: "Expo",
-    bg: "black",
-    fg: "white",
-    icon: <span className="text-xs font-bold">Expo</span>,
-  },
-  mcp: {
-    title: "MCP",
-    bg: "black",
-    fg: "white",
-    icon: <span className="text-xs font-bold">MCP</span>,
-  },
+  next: brand("Next.js", "nextdotjs-mono.svg"),
+  react: brand("React", "react-mono.svg"),
+  node: brand("Node.js", "nodedotjs-mono.svg"),
+  express: brand("Express", "express-mono.svg"),
+  python: brand("Python", "python-mono.svg"),
+  fastapi: brand("FastAPI", "fastapi-mono.svg"),
+  postgres: brand("PostgreSQL", "postgresql-mono.svg"),
+  prisma: brand("Prisma", "prisma-mono.svg"),
+  redis: brand("Redis", "redis-mono.svg"),
+  mongo: brand("MongoDB", "mongodb-mono.svg"),
+  docker: brand("Docker", "docker-mono.svg"),
+  githubActions: brand("GitHub Actions", "githubactions-mono.svg"),
+  pytorch: brand("PyTorch Geometric", "pytorch-mono.svg"),
+  sklearn: brand("scikit-learn", "scikitlearn-mono.svg"),
+  gemini: brand("Gemini API", "googlegemini-mono.svg"),
+  solidity: brand("Solidity", "solidity-mono.svg"),
+  openzeppelin: brand("OpenZeppelin", "openzeppelin-mono.svg"),
+  bullmq: textMark("BullMQ", "MQ"),
+  shap: textMark("SHAP", "SHAP"),
+  alembic: textMark("Alembic", "Al"),
+  hardhat: textMark("Hardhat", "HH"),
 };
 export type Project = {
   id: string;
   category: string;
   title: string;
   src: string;
+  /** Optional wallpaper behind the card preview; a gradient is used without it. */
+  bg?: string;
   screenshots: string[];
   skills: { frontend: Skill[]; backend: Skill[] };
   content: React.ReactNode | any;
@@ -196,657 +121,245 @@ export type Project = {
 };
 const projects: Project[] = [
   {
-    id: "storekit",
-    category: "Commerce platform",
-    title: "StoreKit",
-    src: "/assets/projects-screenshots/storekit/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.reactNative,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.hono,
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.redis,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.cloudflare,
-        PROJECT_SKILLS.docker,
-      ],
-    },
-    live: "https://storekit.app/",
-    // Private repo (commercial product) — intentionally no public source link
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A production-grade, multi-tenant commerce platform — Shopify-class,
-            built solo.
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            Architected and built end-to-end as a single engineer: a
-            pnpm/Turborepo monorepo spanning 6 applications and 11 shared
-            packages — merchant dashboard, customer storefront, headless REST
-            API, and two React Native apps (customer + POS) — with a shared
-            type-safe core (54-table Drizzle/Postgres schema, 33 tRPC v11
-            routers, end-to-end inference). ~238K lines of TypeScript powering 4
-            storefront verticals: e-commerce, food delivery, quick-commerce, and
-            digital goods.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-
-          <TypographyH3 className="my-4 mt-8">Payments &amp; reliability</TypographyH3>
-          <p className="font-mono mb-2">
-            A PhonePe payment integration with OAuth2 token exchange, Redis-cached
-            per-store tokens, and idempotency keys on orders/transactions/refunds
-            so checkout survives refreshes and duplicate webhooks without
-            double-charging. Payment credentials are encrypted at rest and webhook
-            signatures verified to prevent tampering, with a BullMQ/Redis async
-            layer (5 retries, exponential backoff) driving notifications and order
-            jobs — every webhook event logged for replay.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/storekit/orders.png`,
-              `${BASE_PATH}/storekit/login.png`,
-            ]}
-          />
-
-          <TypographyH3 className="my-4 mt-8">AI storefront generation</TypographyH3>
-          <p className="font-mono mb-2">
-            <em>In progress.</em> An agentic generator where an LLM writes real
-            storefront code inside isolated container sandboxes, gated by a
-            type-check + lint pass so broken code never lands — then deploys each
-            store programmatically as its own Cloudflare Worker through a
-            queue-driven pipeline, with a fleet health monitor that auto-rolls-back
-            failing deployments within minutes.
-          </p>
-
-          <TypographyH3 className="my-4 mt-8">Domain modeling &amp; breadth</TypographyH3>
-          <p className="font-mono mb-2">
-            An explicit order state-machine spans the 4 verticals with
-            illegal-transition guards, fronted by a typed event bus and a
-            per-store plugin registry for pluggable lifecycle behavior without
-            touching core code. The merchant dashboard ships a visual theme
-            builder, analytics, inventory, coupons, abandoned-cart recovery, and
-            Pixie — an in-product AI agent that manages the store via tool-calling
-            over live data. The POS app does Bluetooth ESC/POS thermal printing,
-            mDNS/TCP printer discovery, and barcode scanning.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/storekit/storefront.png`,
-              `${BASE_PATH}/storekit/themes.png`,
-            ]}
-          />
-        </div>
-      );
-    },
-  },
-  {
-    id: "unottr",
-    category: "Local-first desktop app",
-    title: "unottr",
-    src: "/assets/projects-screenshots/unottr/landing.webp",
+    id: "pulsegrid",
+    category: "Distributed systems",
+    title: "PulseGrid",
+    src: `${BASE_PATH}/pulsegrid/landing.webp`,
     screenshots: ["landing.webp"],
     skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.electron,
-        PROJECT_SKILLS.vite,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.astro,
-      ],
+      frontend: [PROJECT_SKILLS.ts, PROJECT_SKILLS.next],
       backend: [
         PROJECT_SKILLS.node,
-        PROJECT_SKILLS.sqlite,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.ffmpeg,
-        PROJECT_SKILLS.aiSDK,
-        PROJECT_SKILLS.ollama,
-        PROJECT_SKILLS.cloudflare,
+        PROJECT_SKILLS.express,
+        PROJECT_SKILLS.bullmq,
+        PROJECT_SKILLS.redis,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.prisma,
+        PROJECT_SKILLS.docker,
       ],
     },
-    live: "https://unottr.pages.dev",
-    github: "https://github.com/Naresh-Khatri/unottr",
+    live: "https://pulse-grid-hazel.vercel.app",
+    github: "https://github.com/akshay-hudev/PulseGrid",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            Private meeting memory — &quot;your meetings stay yours.&quot;
+            An email scheduling service that stays inside every sender&apos;s
+            rate limits.
           </TypographyP>
           <TypographyP className="font-mono ">
-            A desktop app that watches a folder for meeting recordings and turns
-            them into searchable, speaker-labelled transcripts with the video
-            playing beside them. No account, no sign-in, no background upload:
-            transcription, speaker separation and search all run on your own
-            machine. Built with Electron, React 19 and TypeScript, it ships
-            natively for Linux x64 and Apple Silicon and sells as a one-time
-            $79 license instead of a subscription.
+            PulseGrid schedules bulk email as durable jobs and keeps every
+            sender inside its rate limits — with several workers running, and
+            after Redis loses its state.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
-          <TypographyH3 className="my-4 mt-8">
-            Drop a file, get a transcript
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Delivery guarantees</TypographyH3>
           <p className="font-mono mb-2">
-            Any new file in a watched folder is probed, transcribed and diarized
-            on its own, with no import step or start button. Every pipeline stage
-            (discover → probe → extract → detect speech → transcribe → diarize →
-            merge → index) is a persisted queue state, so a crash resumes at a
-            stage boundary instead of starting over. Whisper runs on Vulkan or
-            Metal in ~30s VAD-aligned chunks, each written to SQLite as it lands,
-            inside a forked utility process, so a native crash kills one job and
-            not the app. Speaker identification uses Sortformer on a Vulkan GPU
-            (a five-minute sample in under 6 seconds) with sherpa-onnx as the CPU
-            fallback, and named speakers are recognised in later meetings by
-            voiceprint.
+            At-least-once delivery with leased send claims, plus stable
+            Message-IDs so a repeated send can be de-duplicated. A reconciler
+            re-queues jobs from PostgreSQL if Redis loses state, and batch
+            submission is idempotent end to end: a replay returns the original
+            batch, and reusing a key with a different payload returns 409.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/unottr/transcript.png`,
-              `${BASE_PATH}/unottr/library.png`,
-            ]}
-          />
+          <SlideShow images={[`${BASE_PATH}/pulsegrid/landing.webp`]} />
 
-          <TypographyH3 className="my-4 mt-8">
-            Search every word, land on the exact second
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Rate limiting under load</TypographyH3>
           <p className="font-mono mb-2">
-            Full-text search (SQLite FTS5) across every transcript, summary and
-            note opens the recording at the matching timestamp. A command palette,
-            a player with speaker bands on the scrub bar and frame previews on
-            hover, and reversible glossary rules for names and acronyms all make
-            the library quicker to work with. Transcripts export as
-            TXT/JSON/SRT/VTT and mirror to Markdown notes.
+            Rate allocation is one atomic Redis Lua script on the Redis server
+            clock: a rolling-window hourly cap per sender and a minimum gap
+            between sends. Load-tested at 213–261 emails/s with 4 workers
+            (109–118 with 1) and zero rate-limit violations.
           </p>
 
-          <TypographyH3 className="my-4 mt-8">
-            Optional AI with citations that cannot lie
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Testing</TypographyH3>
           <p className="font-mono mb-2">
-            Nothing touches a model until you ask. Overviews and Ask threads run
-            on a connection you choose: Ollama or LM Studio on the same machine,
-            your own OpenAI/Anthropic/Mistral key, or an installed Claude Code,
-            Codex or Antigravity CLI sandboxed in a temp directory. The model only
-            sees segment IDs, which resolve to timestamps in one place, and any
-            citation that doesn&apos;t resolve is dropped, so it can never invent
-            a confident link into the wrong minute. Before the first send, a
-            consent panel shows the exact payload; audio, video and frames never
-            leave the device.
+            64 backend integration tests on real PostgreSQL and Redis
+            (Testcontainers) and 9 frontend tests, with CI on every pull
+            request.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/unottr/overview.png`,
-              `${BASE_PATH}/unottr/ai-connection.png`,
-            ]}
-          />
+          <p className="font-mono mb-2 mt-8 text-sm text-muted-foreground">
+            The live demo has a guest login. It runs on a free-tier instance
+            that sleeps when idle, so the first request can take about 35 s.
+          </p>
         </div>
       );
     },
   },
   {
-    id: "codingducks",
-    category: "Real-time coding platform",
-    title: "Coding Ducks",
-    src: "/assets/projects-screenshots/codingducks/landing.png",
-    screenshots: ["landing.png"],
+    id: "fraudguard",
+    category: "Graph ML research",
+    title: "FraudGuard",
+    src: `${BASE_PATH}/fraudguard/landing.webp`,
+    screenshots: ["landing.webp"],
     skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.codemirror,
-        PROJECT_SKILLS.reactFlow,
-      ],
+      frontend: [PROJECT_SKILLS.next],
       backend: [
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.pytorch,
+        PROJECT_SKILLS.sklearn,
+        PROJECT_SKILLS.shap,
+        PROJECT_SKILLS.fastapi,
+        PROJECT_SKILLS.docker,
+      ],
+    },
+    live: "https://fraudguard-mu.vercel.app",
+    github: "https://github.com/akshay-hudev/Fraud-Guard",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Healthcare fraud detection, benchmarked honestly and served with
+            explanations.
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            A leakage-controlled benchmark of 16 fraud-detection methods, and
+            the best of them served as an explained, drift-monitored scoring
+            API.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">The benchmark</TypographyH3>
+          <p className="font-mono mb-2">
+            16 methods, 7 of them graph neural networks, compared under
+            leakage-controlled splits: test providers come from worlds never
+            used in training. Gradient boosting with graph features beat the
+            pure GNNs, and leaked fraud-ring members inflated average precision
+            by up to 0.60.
+          </p>
+          <SlideShow images={[`${BASE_PATH}/fraudguard/landing.webp`]} />
+
+          <TypographyH3 className="my-4 mt-8">The scoring API</TypographyH3>
+          <p className="font-mono mb-2">
+            The served model reaches average precision 0.874 and ROC-AUC 0.970
+            on held-out synthetic data, at 7–8 ms per score. A FastAPI service
+            returns SHAP explanations for every score and runs per-feature
+            PSI/KS drift checks; 63 tests run in CI.
+          </p>
+          <p className="font-mono mb-2 mt-8 text-sm text-muted-foreground">
+            All model metrics are measured on synthetic data. The benchmark is
+            the subject of my first-author manuscript, under review at Health
+            Information Science and Systems (Springer).
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "careerflow",
+    category: "Job search platform",
+    title: "CareerFlow",
+    src: `${BASE_PATH}/careerflow/landing.webp`,
+    screenshots: ["landing.webp"],
+    skills: {
+      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.ts],
+      backend: [
+        PROJECT_SKILLS.fastapi,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.alembic,
+        PROJECT_SKILLS.gemini,
+        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.githubActions,
+      ],
+    },
+    live: "https://career-platform-delta.vercel.app",
+    github: "https://github.com/akshay-hudev/career-flow",
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono text-2xl text-center">
+            Ranks live jobs against your resume and shows what you are missing.
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            CareerFlow ranks live job listings against your resume, shows the
+            skills each one asks for that you are missing, and helps you
+            prepare and track applications. Built as my Capabl AgenticAI
+            Saksham internship project.
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+
+          <TypographyH3 className="my-4 mt-8">Matching</TypographyH3>
+          <p className="font-mono mb-2">
+            Parses PDF resumes and ranks live Adzuna jobs by TF-IDF similarity
+            with skill-gap analysis, in about 22 ms per search.
+          </p>
+          <SlideShow images={[`${BASE_PATH}/careerflow/landing.webp`]} />
+
+          <TypographyH3 className="my-4 mt-8">Reliability &amp; security</TypographyH3>
+          <p className="font-mono mb-2">
+            Gemini advice calls have timeouts, retries and an explicit degraded
+            mode. JWT auth with per-user data isolation and rate limiting; I
+            fixed a client-IP spoofing flaw in the proxy chain. Alembic
+            migrations were rehearsed on a copy of production.
+          </p>
+
+          <TypographyH3 className="my-4 mt-8">Testing</TypographyH3>
+          <p className="font-mono mb-2">
+            136 backend tests at 98% coverage and 15 frontend tests, run in
+            GitHub Actions.
+          </p>
+        </div>
+      );
+    },
+  },
+  {
+    id: "blockseat",
+    category: "NFT ticketing · testnet",
+    title: "BlockSeat",
+    src: `${BASE_PATH}/blockseat/landing.webp`,
+    screenshots: ["landing.webp"],
+    skills: {
+      frontend: [PROJECT_SKILLS.react],
+      backend: [
+        PROJECT_SKILLS.solidity,
+        PROJECT_SKILLS.openzeppelin,
+        PROJECT_SKILLS.hardhat,
         PROJECT_SKILLS.node,
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.yjs,
-        PROJECT_SKILLS.hocuspocus,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.express,
+        PROJECT_SKILLS.mongo,
       ],
     },
-    live: "https://www.codingducks.xyz/",
-    github: "https://github.com/Naresh-Khatri/Coding-Ducks",
+    live: "https://blockseat-livid.vercel.app",
+    github: "https://github.com/akshay-hudev/BlockSeat",
     get content() {
       return (
         <div>
           <TypographyP className="font-mono text-2xl text-center">
-            A multi-language judge, a CRDT collaborative editor, and a
-            system-design simulation game — in one platform.
+            Event tickets as NFTs, with the rules enforced by the contract.
           </TypographyP>
           <TypographyP className="font-mono ">
-            Coding Ducks is a full-stack, real-time coding platform built as a
-            production-grade Turborepo monorepo (2 apps, 7 shared packages) in
-            strict TypeScript — Next.js 16 / React 19, a tRPC v11 type-safe API,
-            PostgreSQL + Drizzle ORM (18 tables), and a standalone real-time
-            Node service, with enforced one-way apps → packages dependency
-            boundaries.
+            Event tickets as NFTs on Polygon Amoy (testnet) whose resale caps
+            and seat rules are enforced by a smart contract, not only by the
+            app.
           </TypographyP>
           <ProjectsLinks live={this.live} repo={this.github} />
 
-          <TypographyH3 className="my-4 mt-8">
-            Ducklets — real-time collaborative editor
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Rules on-chain</TypographyH3>
           <p className="font-mono mb-2">
-            A multiplayer code editor built on Y.js CRDTs and a standalone
-            Hocuspocus WebSocket server — concurrent editing, live cursor
-            presence, and conflict-free merging persisted to Postgres as
-            versioned binary state. Secured by a custom HMAC-SHA256 signed-token
-            scheme (constant-time verification, 1-hour TTL) with owner / editor
-            / viewer RBAC re-verified live against the DB so permission
-            revocation takes effect mid-session. Includes room forking,
-            point-in-time snapshots, idempotent chat, and throttled live
-            previews (Puppeteer + Cloudflare R2, coalesced to ≤1 render/60s).
+            Organizer-defined resale caps are enforced in an ERC-721 contract
+            (OpenZeppelin 5, Hardhat). Concession seats are non-transferable,
+            and tickets are burned on entry, so a second scan is refused.{" "}
+            <Link
+              href="https://amoy.polygonscan.com/address/0x98Ded7785989E239B51f9F02D96c5Fe8e952F142"
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-4"
+            >
+              See the contract on Polygonscan
+            </Link>
+            .
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/codingducks/ducklets-editor.png`,
-              `${BASE_PATH}/codingducks/ducklets.png`,
-            ]}
-          />
+          <SlideShow images={[`${BASE_PATH}/blockseat/landing.webp`]} />
 
-          <TypographyH3 className="my-4 mt-8">
-            CD Judge — in-house code execution engine
-          </TypographyH3>
+          <TypographyH3 className="my-4 mt-8">Payments &amp; testing</TypographyH3>
           <p className="font-mono mb-2">
-            A free, self-hostable, Judge0-class execution engine supporting 10
-            languages (Python, JS, TS, Java, C, C++, Rust, Go, Ruby, PHP) with per-language
-            driver/harness generation that injects test cases, parses typed
-            arguments, and redacts hidden-test output. An asynchronous submit →
-            poll → verdict pipeline uses an optimistic-locking finalizer
-            (UPDATE … WHERE status=&apos;running&apos;) to guarantee exactly-once
-            streak/scoring under concurrent polling, plus &quot;beats X%&quot;
-            runtime-percentile ranking via SQL window aggregates.
+            Minting is payment-bound and idempotent: a Razorpay (test mode)
+            payment is verified before anything is minted. 100% contract line
+            coverage across 56 tests, plus 91 API tests.
           </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/codingducks/problems.png`,
-              `${BASE_PATH}/codingducks/problem.png`,
-              `${BASE_PATH}/codingducks/machine-coding.png`,
-            ]}
-          />
-
-          <TypographyH3 className="my-4 mt-8">
-            System Design — simulation game
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            An interactive puzzle game where users assemble architectures from
-            16 typed building blocks on a React Flow canvas, then run them
-            through a pure-TypeScript, client-side traffic-simulation engine —
-            topological propagation, capacity/latency modeling, cache-warmth
-            EMA, SPOF detection, and DDoS &amp; chaos-fault injection. A 3-star
-            scoring model across reliability / performance / efficiency spans 10
-            progressively harder levels, guarded by a calibration suite
-            (node&nbsp;--test) that runs reference designs 15× through the real
-            engine to assert each level stays beatable-but-hard (optimal ⇒ 3★,
-            naive ⇒ ≤2★, broken ⇒ fail).
-          </p>
-          <SlideShow images={[`${BASE_PATH}/codingducks/sysdesign.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "gumbalup",
-    category: "Real-time quiz platform",
-    title: "Gumbalup",
-    src: "/assets/projects-screenshots/gumbalup/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.motion,
-      ],
-      backend: [
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.partykit,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.cloudflare,
-        PROJECT_SKILLS.docker,
-      ],
-    },
-    live: "https://gumbalup.com/",
-    // Private repo (commercial product) — intentionally no public source link
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A live, interactive quiz &amp; audience-engagement platform — built
-            solo, end-to-end.
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            A production-grade, multi-tenant SaaS where organizations build
-            quizzes (manually or with AI) and run live, host-driven games —
-            players join from any device via room code / QR and compete on a
-            real-time, server-authoritative leaderboard. Also supports async
-            self-paced quizzes, team mode, anti-cheat monitoring, analytics,
-            billing, and white-labeling. ~43.5K lines of TypeScript across 257
-            files.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Server-authoritative game engine
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            A real-time game engine on PartyKit (Cloudflare Durable Objects +
-            WebSockets): a per-room in-memory state machine with an authoritative
-            1-second timer, speed-rank + streak scoring, deterministic
-            tie-broken leaderboards, team mode, and graceful reconnect/replay —
-            ~2,800 lines of game logic behind a typed message protocol (42
-            discriminated-union variants). Correctness is never sent to clients
-            during an active question, so players can&apos;t sniff answers or
-            game the clock.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/gumbalup/dashboard.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Edge-to-DB security boundary &amp; AI authoring
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            The edge worker never connects to Postgres directly — it proxies all
-            persistence through a shared-secret internal HTTPS API on Next.js,
-            keeping the database unreachable from the public internet while the
-            worker stays stateless and edge-deployed. A fully type-safe layer (17
-            tRPC routers, 5 authorization tiers, Zod) backs it, with LLM-powered
-            quiz authoring (Groq / Llama) from topics or uploaded PDFs, quota-
-            metered per org, plus analytics with CSV/Excel/PDF export.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/gumbalup/editor.png`,
-              `${BASE_PATH}/gumbalup/library.png`,
-            ]}
-          />
-        </div>
-      );
-    },
-  },
-  {
-    id: "peakposts",
-    category: "AI social SaaS",
-    title: "PeakPosts",
-    src: "/assets/projects-screenshots/peakposts/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.motion,
-        PROJECT_SKILLS.nextIntl,
-      ],
-      backend: [
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.aiSDK,
-        PROJECT_SKILLS.anthropic,
-        PROJECT_SKILLS.mistral,
-        PROJECT_SKILLS.cloudflare,
-      ],
-    },
-    // Private repo (commercial product) — intentionally no public source link
-    live: "https://peakposts.ai/",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A multi-tenant SaaS that turns QR-scanned diner reviews into
-            AI-generated, multi-language social posts — built solo, end-to-end.
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            A production-grade, multi-tenant SaaS (~50K lines of TypeScript) on
-            the Next.js 15 App Router with end-to-end type safety from PostgreSQL
-            → Drizzle ORM → tRPC v11 → React, serving five distinct audiences —
-            diners, brand owners, counter staff, platform admins, and public
-            marketing — from a single application. 208 React components, 14 tRPC
-            routers, a normalized 19-table schema, and 5 AI subsystems across 5
-            languages.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Peakie — agentic AI analytics assistant
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            A hand-rolled tool-calling loop on the Vercel AI SDK (Mistral) over 10
-            brand-scoped tools — no agent framework — hardened against
-            small-model failure modes: spin-detection, hallucinated-tool-name
-            repair, per-tool and total over-fetch caps, exact-call de-duplication,
-            a token-budget history trimmer, and forced tool-choice on the final
-            step to guarantee termination within 6 steps. A terminal{" "}
-            <code>present_actions</code> tool forces structured, deep-linkable
-            answers, and every AI-produced link is re-validated against the
-            user&apos;s accessible scope so a hallucinated or out-of-scope
-            resource ID can never leak across tenant boundaries.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/peakposts/dashboard.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            AI content-generation pipeline
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            An Anthropic Claude pipeline converts a star rating + photo + note
-            into platform-tailored social captions across 6 platforms and 5
-            languages using Zod-schema-enforced structured output, brand-voice
-            configuration, content moderation, and deterministic fallbacks so
-            generation never hard-fails. The diner&apos;s locale does double duty
-            — selecting both the UI catalog and the language the AI writes in
-            (e.g. picking Chinese yields a Xiaohongshu-style caption). A
-            retrieval-augmented help center pairs Mistral embeddings + cosine
-            similarity with a weighted-TF lexical fallback for API outages.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/peakposts/posts.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            In-browser video editor &amp; multi-tenant security
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            Diners generate H.264 MP4 video and images entirely client-side via
-            the WebCodecs <code>VideoEncoder</code> + mp4-muxer and Canvas 2D,
-            inside a direct-manipulation post editor (pinch/rotate/drag gestures,
-            caption presets, CJK font subsetting) — zero server-side render cost.
-            The multi-step diner flow persists to IndexedDB via a custom Zustand
-            adapter, with client-side image compression and presigned
-            direct-to-R2 uploads. Underneath sits a five-tier tRPC authorization
-            layer with brand- vs. outlet-scoped grants, existence-masking
-            (<code>NOT_FOUND</code> over <code>FORBIDDEN</code>), and two-factor
-            counter auth — a hashed device token plus per-staff PIN with
-            brute-force lockout.
-          </p>
-        </div>
-      );
-    },
-  },
-  {
-    id: "kanbi",
-    category: "Realtime project tracker",
-    title: "Kanbi",
-    src: "/assets/projects-screenshots/kanbi/landing.png",
-    screenshots: ["landing.png"],
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.react,
-        PROJECT_SKILLS.reactNative,
-        PROJECT_SKILLS.expo,
-        PROJECT_SKILLS.tailwind,
-      ],
-      backend: [
-        PROJECT_SKILLS.trpc,
-        PROJECT_SKILLS.drizzle,
-        PROJECT_SKILLS.postgres,
-        PROJECT_SKILLS.betterAuth,
-        PROJECT_SKILLS.mcp,
-        PROJECT_SKILLS.cloudflare,
-        PROJECT_SKILLS.turborepo,
-        PROJECT_SKILLS.docker,
-      ],
-    },
-    live: "https://kanbi.nareshkhatri.dev",
-    github: "https://github.com/naresh-Khatri/kanbi",
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono text-2xl text-center">
-            A keyboard-first, realtime Kanban tracker — &quot;Linear, but small
-            enough to own.&quot;
-          </TypographyP>
-          <TypographyP className="font-mono ">
-            A full-stack TypeScript monorepo (pnpm + Turborepo) spanning three
-            deployable surfaces — a Next.js 15 web app, an OAuth-secured MCP
-            server for AI agents, and an Expo mobile companion — with end-to-end
-            type safety from Postgres → Drizzle → tRPC v11 → React, so a schema
-            change ripples to compile errors in the UI with zero codegen. ~21K
-            lines of TypeScript, 16 domain tRPC routers, a 25-table schema, and 8
-            scoped MCP agent tools.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Realtime collaboration &amp; fractional ordering
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            Drag-and-drop boards with optimistic UI and live multi-user updates,
-            powered by tRPC subscriptions over Server-Sent Events. An in-process
-            event bus broadcasts <code>boardId</code>-scoped invalidation signals
-            that carry <em>no payload</em> — clients simply refetch through React
-            Query, keeping the realtime layer cheap and consistent. Mutations
-            snapshot-and-rollback (<code>onMutate</code>/<code>onError</code>/
-            <code>onSettled</code>) and deletes are undoable (6-second deferred
-            server call + toast). Columns and cards order via fractional indexing
-            — new items insert at the midpoint between neighbors, so a reorder
-            touches one row instead of re-sequencing the whole list, with collapse
-            detection and rebalancing.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/kanbi/board.png`,
-              `${BASE_PATH}/kanbi/dashboard.png`,
-            ]}
-          />
-
-          <TypographyH3 className="my-4 mt-8">
-            One auth model, three clients &amp; an MCP server for AI agents
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            A layered, type-safe authorization model encodes access control at the
-            procedure level — <code>protectedProcedure</code> →{" "}
-            <code>projectProcedure</code> → <code>boardProcedure</code> →{" "}
-            <code>publicBoardProcedure</code> (share token, no auth) — with role
-            checks gating every mutation. The same model is reused across three
-            entry points so ACLs can&apos;t drift: browser cookies, hashed
-            per-device bearer tokens for mobile (SHA-256 at rest), and OAuth-2.1
-            JWTs for AI agents. The spec-compliant MCP server (Streamable HTTP)
-            exposes 8 read/write tools through a full OAuth 2.1 flow — dynamic
-            client registration, a consent screen, JWKS-verified JWTs — each tool a
-            thin wrapper over the existing tRPC procedures via a JWT→session
-            bridge, so permissions, validation, ordering, and the realtime bus are
-            all reused; agent-authored HTML is server-side sanitized.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/kanbi/profile.png`]} />
-
-          <TypographyH3 className="my-4 mt-8">
-            Native Android dock dashboard &amp; AI task drafting
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            A custom native Android Expo module written in Kotlin implements
-            Android&apos;s <code>DreamService</code> (the system daydream): dock
-            the phone and the OS launches a React Native root view rendering the
-            active task and a Pomodoro timer — a genuine focus dashboard, with{" "}
-            <code>showWhenLocked</code>, screen-on, and keyguard dismissal handled
-            natively. Devices pair by QR with secure token storage
-            (<code>expo-secure-store</code>). On the web, paste a raw client
-            message and a Groq-backed LLM extracts structured, actionable issues
-            (title, description, label, priority); rich-text descriptions use Tiptap
-            with <code>@mention</code> and <code>#ticket</code> cross-reference
-            extensions.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/kanbi/ai-draft.png`]} />
-        </div>
-      );
-    },
-  },
-  {
-    id: "portfolio",
-    category: "Portfolio",
-    title: "My Portfolio",
-    src: "/assets/projects-screenshots/portfolio/landing.png",
-    screenshots: ["1.png"],
-    live: "https://nareshkhatri.dev",
-    github: "https://github.com/Naresh-Khatri/Portfolio",
-    skills: {
-      frontend: [
-        PROJECT_SKILLS.ts,
-        PROJECT_SKILLS.next,
-        PROJECT_SKILLS.tailwind,
-        PROJECT_SKILLS.motion,
-      ],
-      backend: [],
-    },
-    get content() {
-      return (
-        <div>
-          <TypographyP className="font-mono ">
-            Welcome to my digital playground, where creativity meets code in the
-            dopest way possible.
-          </TypographyP>
-          <ProjectsLinks live={this.live} repo={this.github} />
-          <TypographyH3 className="my-4 mt-8">
-            Beautiful 3D Objects{" "}
-          </TypographyH3>
-          <p className="font-mono mb-2">
-            Did you see that 3D keyboard modal? Yeah! I made that. That
-            interactive keyboard is being rendered in 3D on a webpage 🤯, and
-            pressing each keycap reveals a skill in a goofy way. It&apos;s like
-            typing, but make it art.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/portfolio/landing.png`,
-              `${BASE_PATH}/portfolio/skills.png`,
-            ]}
-          />
-          <TypographyH3 className="my-4 ">Space Theme</TypographyH3>
-          <p className="font-mono mb-2">
-            Dark background + floating particles = out-of-this-world cool.
-          </p>
-          <SlideShow images={[`${BASE_PATH}/portfolio/navbar.png`]} />
-          <TypographyH3 className="my-4 mt-8">Projects</TypographyH3>
-
-          <p className="font-mono mb-2">
-            My top personal and freelance projects — no filler, all killer.
-          </p>
-          <SlideShow
-            images={[
-              `${BASE_PATH}/portfolio/projects.png`,
-              `${BASE_PATH}/portfolio/project.png`,
-            ]}
-          />
-          <p className="font-mono mb-2 mt-8 text-center">
-            This site&apos;s not just a portfolio — it&apos;s a whole vibe.
+          <p className="font-mono mb-2 mt-8 text-sm text-muted-foreground">
+            Originally built with H M Ajay and BKS; I rebuilt the contract
+            enforcement, backend security and frontend in this version.
           </p>
         </div>
       );

@@ -26,7 +26,7 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
+  // pins every relative/OG url to the site origin
   metadataBase: new URL(config.site),
   alternates: { canonical: "./" },
   title: config.title,
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
+        width: 1200,
+        height: 630,
         alt: "Portfolio preview",
       },
     ],
@@ -66,12 +66,7 @@ const personJsonLd = {
   name: config.author,
   url: config.site,
   description: config.tagline,
-  sameAs: [
-    config.social.github,
-    config.social.linkedin,
-    config.social.twitter,
-    config.social.instagram,
-  ],
+  sameAs: [config.social.github, config.social.linkedin],
 };
 
 export default function RootLayout({
@@ -90,7 +85,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
