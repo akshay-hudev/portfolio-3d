@@ -52,9 +52,13 @@ export async function POST(req: Request) {
       );
 
     const { data: resendData, error: resendError } = await resend.emails.send({
-      from: "Porfolio <onboarding@resend.dev>",
+      // Without a verified domain, Resend only sends from its onboarding address,
+      // and only to the account owner's own email (config.email).
+      from: "Portfolio <onboarding@resend.dev>",
       to: [config.email],
-      subject: "Contact me from portfolio",
+      // Replying in the inbox goes straight to the visitor.
+      replyTo: zodData.email,
+      subject: `Portfolio message from ${zodData.fullName.slice(0, 80)}`,
       react: EmailTemplate({
         fullName: zodData.fullName,
         email: zodData.email,
@@ -63,11 +67,13 @@ export async function POST(req: Request) {
     });
 
     if (resendError) {
+      console.error("Resend rejected the contact email:", resendError.message);
       return Response.json({ error: "Failed to send email" }, { status: 500 });
     }
 
     return Response.json(resendData);
   } catch (error) {
-    return Response.json({ error }, { status: 500 });
+    console.error("Contact form failed:", error);
+    return Response.json({ error: "Failed to send email" }, { status: 500 });
   }
 }
