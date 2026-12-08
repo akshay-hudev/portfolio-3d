@@ -422,13 +422,15 @@ export const SKILLS: Record<SkillNames, Skill> = {
 };
 
 /**
- * Skills with no keycap: concepts, and tools without a logo. Listed under the keyboard's
- * heading so the stack on this page matches the résumé.
+ * Skills with no keycap: concepts, and tools without a logo. Listed with the keyboard
+ * (under the 3D board, or under the heading when the grid shows) so the stack on this
+ * page matches the résumé.
  */
 export const MORE_SKILLS = [
   "LLM applications", "RAG", "prompt engineering", "graph neural networks", "TF-IDF", "SHAP",
   "SQL", "BullMQ", "Alembic", "Hardhat", "REST APIs", "JWT auth", "Testcontainers",
 ] as const;
+export const MORE_SKILLS_NOTE = `Also: ${MORE_SKILLS.join(" · ")}`;
 
 export type Experience = {
   id: number;

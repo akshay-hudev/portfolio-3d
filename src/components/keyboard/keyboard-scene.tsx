@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ChibiScene, type ChibiSceneApi, type ScenePointerEvent, type RuntimeEvent } from "@chibi3d/runtime";
-import { SKILLS } from "@/data/constants";
+import { MORE_SKILLS_NOTE, SKILLS } from "@/data/constants";
 import { setSceneStatus } from "@/lib/scene-health";
 import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardKey, type KeyboardSkill } from "./scene";
@@ -196,6 +196,8 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
               {selected?.shortDescription ?? "Hover, tap, or press a key"}
             </p>
           </div>
+          {/* skills without a keycap; the board covers the space under the heading */}
+          <p className="mx-auto mb-3 max-w-3xl text-xs text-muted-foreground md:text-sm">{MORE_SKILLS_NOTE}</p>
           <a
             href="https://www.npmjs.com/package/@chibi3d/runtime"
             target="_blank"
