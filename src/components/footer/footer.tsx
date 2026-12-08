@@ -30,6 +30,17 @@ function Footer() {
           {config.credit.author}&apos;s open-source 3D portfolio
         </a>{" "}
         (MIT). Design and code by {config.credit.author}.
+        <br />
+        Also: {config.otherSite.blurb}, at{" "}
+        <a
+          href={config.otherSite.url}
+          target="_blank"
+          rel="noopener"
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          {config.otherSite.host}
+        </a>
+        .
       </p>
       <SocialMediaButtons />
       <nav className="flex gap-4 sm:gap-6 z-10">

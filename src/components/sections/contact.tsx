@@ -38,6 +38,18 @@ const ContactSection = () => {
           </CardHeader>
           <CardContent>
             <ContactForm />
+            <p className="mt-6 text-sm text-muted-foreground">
+              Prefer reading? This portfolio also exists as {config.otherSite.blurb}:{" "}
+              <a
+                href={config.otherSite.url}
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                {config.otherSite.host}
+              </a>
+              .
+            </p>
           </CardContent>
         </Card>
       </div>

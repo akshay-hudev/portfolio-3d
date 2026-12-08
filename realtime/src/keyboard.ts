@@ -5,9 +5,12 @@ import { Limiter } from "./limits.js";
 
 // Skill names from src/data/constants.ts in the frontend.
 const SKILLS = [
-  "js", "ts", "python", "java", "cpp", "nodejs", "express", "fastapi", "react", "nextjs",
-  "postgres", "redis", "mongodb", "prisma", "sqlalchemy", "docker", "githubactions", "pytest",
-  "pytorch", "scikitlearn", "gemini", "solidity", "openzeppelin", "vercel",
+  "c", "cpp", "java", "python", "js", "ts",
+  "html", "css", "react", "nextjs", "nodejs", "express",
+  "nestjs", "fastapi", "flask", "langgraph", "gemini", "huggingface",
+  "postgres", "mysql", "mongodb", "redis", "prisma", "sqlalchemy",
+  "pytorch", "scikitlearn", "pytest", "docker", "githubactions", "git",
+  "solidity", "openzeppelin", "polygon", "vercel", "render", "railway",
 ];
 const known = new Set(SKILLS);
 

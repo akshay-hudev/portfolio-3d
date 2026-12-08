@@ -43,6 +43,15 @@ const config = {
     github: "https://github.com/akshay-hudev",
   },
 
+  // My other portfolio: the same work as a scrolling page and an infinite-canvas desktop.
+  // This 3D site is the main one; each links to the other.
+  otherSite: {
+    label: "Canvas portfolio",
+    url: "https://akshay-portfolio-steel-phi.vercel.app",
+    host: "akshay-portfolio-steel-phi.vercel.app",
+    blurb: "the same work as a scrolling page and an infinite-canvas desktop",
+  },
+
   // The template this site is built on. Kept visible in the footer and menu.
   credit: {
     author: "Naresh Khatri",

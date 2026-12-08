@@ -2,7 +2,9 @@
 
 An interactive portfolio for H M Akshay, a software engineer (backend & full-stack) in Bengaluru. It has a 3D keyboard where every keycap is a skill, plus his experience, projects, résumé and a contact form.
 
-**Live:** [akshay-portfolio-3d.vercel.app](https://akshay-portfolio-3d.vercel.app)
+**Live:** [akshay-portfolio-3d.vercel.app](https://akshay-portfolio-3d.vercel.app). This is Akshay's main portfolio.
+
+The same work also exists as a scrolling page with an infinite-canvas desktop: [akshay-portfolio-steel-phi.vercel.app](https://akshay-portfolio-steel-phi.vercel.app) ([source](https://github.com/akshay-hudev/portfolio)). Each site links to the other.
 
 ## Credit
 
@@ -13,7 +15,7 @@ The footer of every page and the site menu both credit him and link to his repos
 ## What changed from the template
 
 - All content is Akshay's: name, skills, internships, projects (PulseGrid, FraudGuard, CareerFlow, BlockSeat), résumé and links.
-- The keyboard has 24 keys for Akshay's own stack. The keycap logos come from [Simple Icons](https://simpleicons.org) (CC0).
+- The keyboard has 36 keys for Akshay's own stack, six rows of six. The keycap logos come from [Simple Icons](https://simpleicons.org) (CC0). Skills without a logo (concepts such as RAG, and a few tools) are listed under the keyboard's heading.
 - The blog was removed, because there are no posts yet.
 - The contact form works without a paid service. If `RESEND_API_KEY` is not set, it opens the visitor's email app with the message filled in.
 - Live cursors, chat, shared keyboard wear and the multiplayer Zombie Survival game run on a new realtime server in [`realtime/`](realtime/), written for this repository because Naresh's server isn't open source. It runs on Render's free tier with a free Neon Postgres database. Set `NEXT_PUBLIC_WS_URL` to its URL to turn these features on; without it they stay off.
