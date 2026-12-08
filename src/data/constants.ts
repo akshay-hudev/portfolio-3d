@@ -502,7 +502,23 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     id: 2,
-    periods: [{ start: "Sep 2025", end: "Sep 2026" }],
+    periods: [{ start: "Feb 2026", end: "May 2026" }],
+    title: "MERN Stack Development Intern",
+    company: "ANNAM.AI & Vicharanashala Lab, IIT Ropar · Remote",
+    description: [
+      "A guided, part-time virtual internship in the MERN stack.",
+      "Completed 40+ guided exercises: TypeScript REST APIs in Express, MongoDB data models and React components.",
+    ],
+    skills: [
+      SkillNames.TS,
+      SkillNames.EXPRESS,
+      SkillNames.MONGODB,
+      SkillNames.REACT,
+    ],
+  },
+  {
+    id: 3,
+    periods: [{ start: "Jul 2025", end: "Sep 2025" }],
     title: "Backend Engineering Intern",
     company: "Capabl AI · AgenticAI Saksham Internship · Remote",
     description: [
@@ -516,22 +532,6 @@ export const EXPERIENCE: Experience[] = [
       SkillNames.TS,
       SkillNames.POSTGRES,
       SkillNames.GEMINI,
-    ],
-  },
-  {
-    id: 3,
-    periods: [{ start: "Feb 2026", end: "May 2026" }],
-    title: "MERN Stack Development Intern",
-    company: "ANNAM.AI & Vicharanashala Lab, IIT Ropar · Remote",
-    description: [
-      "A guided, part-time virtual internship in the MERN stack.",
-      "Completed 40+ guided exercises: TypeScript REST APIs in Express, MongoDB data models and React components.",
-    ],
-    skills: [
-      SkillNames.TS,
-      SkillNames.EXPRESS,
-      SkillNames.MONGODB,
-      SkillNames.REACT,
     ],
   },
 ];
