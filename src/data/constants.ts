@@ -459,7 +459,7 @@ export const EXPERIENCE: Experience[] = [
     id: 2,
     periods: [{ start: "Sep 2025", end: "Sep 2026" }],
     title: "Backend Engineering Intern",
-    company: "Capabl AI · AgenticAI Saksham Internship",
+    company: "Capabl AI · AgenticAI Saksham Internship · Remote",
     description: [
       "Designed and built CareerFlow as the internship project, from the FastAPI backend to the React UI.",
       "Resume parsing, TF-IDF job ranking with skill-gap analysis, and Gemini advice with timeouts, retries and a degraded mode.",

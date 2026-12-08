@@ -40,6 +40,8 @@ export function GET() {
     `- Contact form: ${config.site}/#contact`,
     `- GitHub: ${config.social.github}`,
     `- LinkedIn: ${config.social.linkedin}`,
+    `- LeetCode: ${config.social.leetcode}`,
+    `- X (Twitter): ${config.social.x}`,
     "",
     "## Also",
     "",
