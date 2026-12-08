@@ -2,7 +2,7 @@
 
 An interactive portfolio for H M Akshay, a software engineer (backend & full-stack) in Bengaluru. It has a 3D keyboard where every keycap is a skill, plus his experience, projects, résumé and a contact form.
 
-**Live:** [akshay-portfolio-3d.vercel.app](https://akshay-portfolio-3d.vercel.app). This is Akshay's main portfolio.
+**Live:** [hm-akshay.vercel.app](https://hm-akshay.vercel.app). This is Akshay's main portfolio.
 
 The same work also exists as a scrolling page with an infinite-canvas desktop: [akshay-portfolio-steel-phi.vercel.app](https://akshay-portfolio-steel-phi.vercel.app) ([source](https://github.com/akshay-hudev/portfolio)). Each site links to the other.
 

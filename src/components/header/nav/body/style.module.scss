@@ -26,7 +26,9 @@
     margin-top: 80px;
 
     p {
-      font-size: 5vw;
+      // capped by height too: eight links at 5vw wrap to six rows, and the last row
+      // fell below the fold on a 1440x810 screen
+      font-size: min(5vw, 7.5vh);
       padding-right: 2vw;
     }
   }
