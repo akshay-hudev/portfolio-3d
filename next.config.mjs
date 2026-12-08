@@ -2,6 +2,18 @@
 const nextConfig = {
   reactStrictMode: true,
   cacheComponents: true,
+  // The site moved to hm-akshay.vercel.app on 2026-12-08. The old address stays attached to the
+  // Vercel project so existing links keep working: every path 308s to the same path there.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "akshay-portfolio-3d.vercel.app" }],
+        destination: "https://hm-akshay.vercel.app/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
