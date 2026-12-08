@@ -36,7 +36,7 @@ Then set `NEXT_PUBLIC_WS_URL=http://localhost:3001` for the frontend. Without `D
 | Variable | Required | Meaning |
 | --- | --- | --- |
 | `DATABASE_URL` | yes, in production | Postgres connection string (Neon free tier works). |
-| `ALLOWED_ORIGINS` | yes | Comma-separated site origins, e.g. `https://akshay-portfolio-3d.vercel.app`. |
+| `ALLOWED_ORIGINS` | yes | Comma-separated site origins, e.g. `https://hm-akshay.vercel.app`. |
 | `ADMIN_PASSWORD` | no | Enables `/admin` in the chat. |
 | `RESERVED_NAMES` | no | Names only the admin may use. Default: `akshay,hmakshay,admin,moderator`. |
 | `PORT` | no | Defaults to 3001; Render sets it. |

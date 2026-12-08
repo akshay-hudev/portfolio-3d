@@ -28,7 +28,7 @@ const config = {
   // hero line; reused as Person.description + llms.txt summary
   tagline: "Software engineer, backend & full-stack",
   email: "hudev.akshay@gmail.com",
-  site: "https://akshay-portfolio-3d.vercel.app",
+  site: "https://hm-akshay.vercel.app",
   resume: "/H_M_Akshay_Resume.pdf",
 
   // GitHub stars button in the header; leave a field empty to hide it
