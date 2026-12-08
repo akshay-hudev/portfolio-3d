@@ -2,7 +2,7 @@
 // Every entry has a certificate behind it. Participation is labelled as participation.
 // Every entry with a document links to it: Coursera verify pages, the two internship certificates
 // and the paper on Drive, and the rest as PDFs in public/certificates/. The Reliance award letter
-// there has the personal email line blacked out.
+// is deliberately not published, because it states the scholarship amount.
 
 export type RecordItem = {
   title: string;
@@ -35,7 +35,6 @@ export const ACHIEVEMENTS: RecordGroup[] = [
       {
         title: "Reliance Foundation Undergraduate Scholar",
         when: "2023–24",
-        href: "/certificates/reliance-foundation-scholarship-award.pdf",
       },
     ],
   },
