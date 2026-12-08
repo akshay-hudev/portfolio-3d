@@ -1,0 +1,2 @@
+# PDFs are binary: never convert their line endings (some scanned PDFs look like text to git)
+*.pdf binary
