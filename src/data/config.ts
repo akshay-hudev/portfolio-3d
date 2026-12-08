@@ -41,6 +41,8 @@ const config = {
   social: {
     linkedin: "https://www.linkedin.com/in/akshay-hudev/",
     github: "https://github.com/akshay-hudev",
+    leetcode: "https://leetcode.com/u/Akshay_Hudev_Manjunath/",
+    x: "https://x.com/AkshayHudev",
   },
 
   // My other portfolio: the same work as a scrolling page and an infinite-canvas desktop.

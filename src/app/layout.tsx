@@ -66,7 +66,7 @@ const personJsonLd = {
   name: config.author,
   url: config.site,
   description: config.tagline,
-  sameAs: [config.social.github, config.social.linkedin, config.otherSite.url],
+  sameAs: [config.social.github, config.social.linkedin, config.social.leetcode, config.social.x, config.otherSite.url],
 };
 
 export default function RootLayout({

@@ -3,7 +3,7 @@
 import { useInView } from "motion/react";
 import React, { useRef } from "react";
 import { Button } from "../ui/button";
-import { SiGithub, SiLinkedin } from "react-icons/si";
+import { SiGithub, SiLeetcode, SiLinkedin, SiX } from "react-icons/si";
 import { config } from "@/data/config";
 import Link from "next/link";
 
@@ -18,6 +18,16 @@ const BUTTONS = [
     href: config.social.linkedin,
     icon: <SiLinkedin size={"24"} color={"#fff"} />,
   },
+  {
+    name: "LeetCode",
+    href: config.social.leetcode,
+    icon: <SiLeetcode size={"24"} color={"#fff"} />,
+  },
+  {
+    name: "X (Twitter)",
+    href: config.social.x,
+    icon: <SiX size={"22"} color={"#fff"} />,
+  },
 ];
 
 const SocialMediaButtons = () => {
@@ -27,7 +37,7 @@ const SocialMediaButtons = () => {
     <div ref={ref} className="z-10">
       {show &&
         BUTTONS.map((button) => (
-          <Link href={button.href} key={button.name} target="_blank">
+          <Link href={button.href} key={button.name} target="_blank" rel="noopener" aria-label={button.name}>
             <Button variant={"ghost"}>{button.icon}</Button>
           </Link>
         ))}

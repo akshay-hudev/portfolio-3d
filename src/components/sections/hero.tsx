@@ -11,7 +11,7 @@ import {
 import { usePreloader } from "../preloader";
 import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
-import { SiGithub, SiLinkedin } from "react-icons/si";
+import { SiGithub, SiLeetcode, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
 
 import SectionWrapper from "../ui/section-wrapper";
@@ -139,6 +139,17 @@ const HeroSection = () => {
                   >
                     <Button variant={"outline"}>
                       <SiLinkedin size={24} />
+                    </Button>
+                  </Link>
+                  <Link
+                    href={config.social.leetcode}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="LeetCode"
+                    className="cursor-can-hover"
+                  >
+                    <Button variant={"outline"}>
+                      <SiLeetcode size={24} />
                     </Button>
                   </Link>
                 </div>
