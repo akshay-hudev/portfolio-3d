@@ -13,7 +13,7 @@ const CertificationsSection = () => {
         <SectionHeader
           id="certifications"
           title="Certifications"
-          desc="Courses, programmes and internship certificates. Linked ones can be verified."
+          desc="Courses, programmes and internship certificates. Each one opens the certificate."
           className="mb-12 md:mb-20 mt-0"
         />
         <RecordGroups groups={CERTIFICATIONS} />
