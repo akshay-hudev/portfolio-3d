@@ -33,7 +33,7 @@ const SkillsSection = () => {
     >
       <SectionHeader
         id="skills"
-        title="Tech Stack"
+        title="Tech Stack and Skills"
         desc={showGrid ? "Tools I build with" : "(hint: press a key)"}
         // the 3D board fills the space under the heading, so there the keyboard
         // scene shows this line beneath the board instead

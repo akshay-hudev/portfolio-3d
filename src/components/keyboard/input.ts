@@ -2,7 +2,9 @@ import type { KeyboardKey } from "./scene";
 
 const PHYSICAL_ROWS = [
   [..."1234567890"].map((key) => `Digit${key}`),
-  ...["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].map((row) => [...row].map((key) => `Key${key}`)),
+  ...["QWERTYUIOP", "ASDFGHJKL"].map((row) => [...row].map((key) => `Key${key}`)),
+  // seven letters, then the comma key beside M, so an eight-wide board's last key has one too
+  [...[..."ZXCVBNM"].map((key) => `Key${key}`), "Comma"],
 ];
 
 /** Rendered grid -> physical rows, bottom-aligned so the last rendered row is always Z-row. */

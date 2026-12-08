@@ -68,4 +68,9 @@ test("default shortcuts follow physical keyboard rows, bottom-aligned", () => {
   ]);
   assert.deepEqual(codes(8), ["KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyZ", "KeyX"]);
   assert.equal(codes(30)[0], undefined);
+  // the site's layout: five rows of eight, so the top row has no shortcuts
+  const wide = Array.from({ length: 40 }, (_, i) => defaultShortcut(i, 8, 40));
+  assert.deepEqual(wide.slice(0, 8), Array(8).fill(undefined));
+  assert.deepEqual(wide.slice(8, 16), ["Digit1", "Digit2", "Digit3", "Digit4", "Digit5", "Digit6", "Digit7", "Digit8"]);
+  assert.deepEqual(wide.slice(32), ["KeyZ", "KeyX", "KeyC", "KeyV", "KeyB", "KeyN", "KeyM", "Comma"]);
 });
