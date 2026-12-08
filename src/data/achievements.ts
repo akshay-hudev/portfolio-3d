@@ -141,16 +141,16 @@ export const CERTIFICATIONS: RecordGroup[] = [
     title: "Internship certificates",
     items: [
       {
-        title: "Applied AI Residency Internship (project-based)",
-        meta: "Capabl AI · AgenticAI Saksham",
-        when: "Sep 2026",
-        href: "https://drive.google.com/file/d/1Rodnp5Y1yk9BImE9HJ0QdWkPgNK9S6ee/view",
-      },
-      {
         title: "MERN Stack Development Internship",
         meta: "ANNAM.AI & Vicharanashala Lab, IIT Ropar",
         when: "Feb – May 2026",
         href: "https://drive.google.com/file/d/1EUiSEgHdbLkNUNhk93PM0PVVd3SQ4ddc/view",
+      },
+      {
+        title: "Applied AI Residency Internship (project-based)",
+        meta: "Capabl AI · AgenticAI Saksham",
+        when: "Jul – Sep 2025",
+        href: "https://drive.google.com/file/d/1Rodnp5Y1yk9BImE9HJ0QdWkPgNK9S6ee/view",
       },
     ],
   },
