@@ -1,9 +1,12 @@
 "use client";
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChibiScene, type ChibiSceneApi, type ScenePointerEvent, type RuntimeEvent } from "@chibi3d/runtime";
 import { KEYBOARD_COLUMNS, MORE_SKILLS_NOTE, SKILLS } from "@/data/constants";
 import { setSceneStatus } from "@/lib/scene-health";
+import { cn } from "@/lib/utils";
 import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardKey, type KeyboardSkill } from "./scene";
 import { createKeyInput, isTypingTarget } from "./input";
@@ -31,6 +34,10 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [loadVersion, setLoadVersion] = useState(0);
   const ready = loadVersion > 0;
   const [section, setSection] = useState<KeyboardSection>("hero");
+  // The board stays in its "skills" pose until Projects arrives, so this tracks
+  // whether Skills still reaches the bottom of the screen: the fixed note fades
+  // out before it can overlap the Experience section that follows.
+  const [skillsAtBottom, setSkillsAtBottom] = useState(true);
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
@@ -131,6 +138,16 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     return () => { controller.dispose(); motion.current = null; };
   }, [ready, loadVersion, scene, input, markActive]);
   useEffect(() => {
+    if (!ready || !document.getElementById("skills")) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const trigger = ScrollTrigger.create({
+      trigger: "#skills", start: "top bottom", end: "bottom bottom",
+      onToggle: ({ isActive }) => setSkillsAtBottom(isActive),
+    });
+    setSkillsAtBottom(trigger.isActive);
+    return () => trigger.kill();
+  }, [ready, loadVersion]);
+  useEffect(() => {
     motion.current?.setCounterEnabled(available);
   }, [available, ready, loadVersion, scene, input, markActive]);
   // Rebind after each runtime load, once the replacement scene's nodes are mounted.
@@ -196,16 +213,21 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
               {selected?.shortDescription ?? "Hover, tap, or press a key"}
             </p>
           </div>
-          {/* skills without a keycap; the board covers the space under the heading */}
-          <p className="mx-auto mb-3 max-w-3xl text-xs text-muted-foreground md:text-sm">{MORE_SKILLS_NOTE}</p>
-          <a
-            href="https://www.npmjs.com/package/@chibi3d/runtime"
-            target="_blank"
-            rel="noreferrer"
-            className="pointer-events-auto text-xs text-muted-foreground underline underline-offset-4"
+          <div
+            aria-hidden={!skillsAtBottom}
+            className={cn("transition-opacity duration-300", !skillsAtBottom && "invisible opacity-0")}
           >
-            Rendered with Chibi
-          </a>
+            {/* skills without a keycap; the board covers the space under the heading */}
+            <p className="mx-auto mb-3 max-w-3xl text-xs text-muted-foreground md:text-sm">{MORE_SKILLS_NOTE}</p>
+            <a
+              href="https://www.npmjs.com/package/@chibi3d/runtime"
+              target="_blank"
+              rel="noreferrer"
+              className="pointer-events-auto text-xs text-muted-foreground underline underline-offset-4"
+            >
+              Rendered with Chibi
+            </a>
+          </div>
         </div>
       )}
     </>

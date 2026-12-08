@@ -490,13 +490,13 @@ export type Experience = {
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
-    periods: [{ start: "Jun 2026", end: "Nov 2026" }],
+    periods: [{ start: "June 2026", end: "Nov 2026" }],
     title: "AI Engineer Intern",
     company: "goAI Solutions · Bengaluru",
     description: [
-      "Built dead-code analysis and automated clean-up workflows that detect unused code across multiple repositories and produce reviewable remediation changes.",
-      "Validated them against purpose-built multi-repository test fixtures.",
-      "Developed backend integrations and automation for AI-assisted code-generation and developer-workflow features.",
+      "Developed and integrated LLM-powered features, RAG pipelines, agentic workflows, chatbots and domain-specific ML models into products.",
+      "Partnered with product managers, backend and frontend engineers and stakeholders to scope practical AI solutions and document system architecture.",
+      "Built DCAv2, a human-authorized dead-code removal tool: scans an immutable commit with Fallow, Knip and Vulture in a sealed, network-isolated Docker runner, verifies removals against build and test gates, and opens only draft PRs.",
     ],
     skills: [],
   },
