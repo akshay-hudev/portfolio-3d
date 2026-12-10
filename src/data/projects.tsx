@@ -281,7 +281,7 @@ const projects: Project[] = [
           <TypographyH3 className="my-4 mt-8">Matching</TypographyH3>
           <p className="font-mono mb-2">
             Parses PDF resumes and ranks live Adzuna jobs by TF-IDF similarity
-            with skill-gap analysis, in about 22 ms per search.
+            with skill-gap analysis.
           </p>
           <SlideShow images={[`${BASE_PATH}/careerflow/landing.webp`]} />
 
